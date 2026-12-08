@@ -1,0 +1,9 @@
+build/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+*.tar.gz
+*.tar.zst
+*.pkg.tar.zst
+*.pkg.tar.xz

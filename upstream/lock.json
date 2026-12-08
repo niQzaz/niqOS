@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-08",
+  "reference_system": {
+    "hostname": "arch-laptop",
+    "arch": "x86_64",
+    "kernel": "7.3.7-arch1-1",
+    "user": "niq",
+    "uid": 1000,
+    "home": "/home/niq",
+    "shell": "fish",
+    "cpu": "AMD Ryzen 7 5825U with Radeon Graphics",
+    "gpu": "AMD Radeon (integrated)",
+    "wifi": "MediaTek MT7902 (mt7921e)",
+    "root_device": "/dev/nvme0n1p4",
+    "desktop": "Hyprland (session: /usr/bin/start-hyprland)",
+    "package_manager": "pacman",
+    "aur_helper": "paru 2.1.0-2"
+  },
+  "upstreams": {
+    "hyprland": {
+      "kind": "pacman",
+      "version": "0.57.2-3"
+    },
+    "quickshell": {
+      "kind": "aur-git",
+      "package": "quickshell-git",
+      "version": "0.3.2.r11.g9b0f339-1",
+      "commit_prefix": "9b0f339",
+      "commit": null
+    },
+    "caelestia-shell": {
+      "kind": "aur",
+      "package": "caelestia-shell",
+      "version": "2.5.0-1",
+      "tag": "v2.5.0",
+      "annotated_tag_object": "96470e43def69ceb5be106a1e53fa62beeed3fb9",
+      "commit": "d999d4878ee4cec134168e60d913714566a8cfa6",
+      "tarball_url": "https://github.com/caelestia-dots/shell/releases/download/v2.5.0/caelestia-shell-v2.5.0.tar.gz",
+      "tarball_sha256": "6bef9feff9f9c6afeb6fdf0b9bb1cfc3cfd7dff4c2a020e8079d6720975f3b6a"
+    },
+    "caelestia-cli": {
+      "kind": "aur",
+      "package": "caelestia-cli",
+      "version": "1.1.3-1",
+      "tag": "v1.1.3",
+      "annotated_tag_object": "b9efedf6d596d1b37a39e348ed2b402119dfdcc3",
+      "commit": "82265df3665b40184e8bdc2165541e072c5a4971",
+      "tarball_sha256": null
+    },
+    "caelestia-dots": {
+      "kind": "git",
+      "url": "https://github.com/caelestia-dots/caelestia",
+      "commit": "c034621845453260b245692b13ce514e7371d735",
+      "local_path": "~/.local/state/caelestia/dots"
+    },
+    "caelestia-dots-shell": {
+      "kind": "git",
+      "url": "https://github.com/caelestia-dots/shell",
+      "commit": "466aaaf5bc9ce2adf73e590ca0f8f45f69d7f2a3",
+      "note": "HEAD observed via git ls-remote; not necessarily identical to the v2.5.0 package"
+    },
+    "wallfliper": {
+      "kind": "git",
+      "url": "https://github.com/Roberth-Souza/wallfliper",
+      "commit": "83a5a72482ccc861e8eead6d20cbc6400e73ecf8",
+      "local_path": "~/wallfliper",
+      "dirty": true,
+      "local_patch": "patches/wallfliper/0001-caelestia-sync.patch",
+      "untracked_backups": [
+        "core/backends/wlroots.py.before-indent-fix",
+        "core/backends/wlroots.py.before-retire-fix",
+        "core/backends/wlroots.py.before-transition-fix"
+      ]
+    },
+    "caelestia-sddm": {
+      "kind": "git",
+      "url": "https://github.com/ItsABigIgloo/caelestia-sddm",
+      "commit": "dd69abbb7eb122546cbabe84e116ba03e67a4ccc",
+      "local_path": "~/caelestia-sddm-preview",
+      "installed_theme_variant": "themes/locklike"
+    },
+    "mpvpaper": {
+      "kind": "aur",
+      "version": "1.9-1",
+      "aur_clone_head": "722e4f19d16466d5e96650bc14294bbebe00c822"
+    },
+    "awww": {
+      "kind": "pacman",
+      "version": "0.12.1-1",
+      "note": "swww fork; image backend used on the reference machine"
+    },
+    "sddm": {
+      "kind": "pacman",
+      "version": "0.21.0-7"
+    },
+    "qt": {
+      "kind": "pacman",
+      "version": "6.12.1-1",
+      "note": "qt6-base/declarative/multimedia/svg/5compat share this release"
+    }
+  },
+  "aur_clone_heads": {
+    "caelestia-shell": "d2c7b31bef7009c8e63a5e73ad38896671237659",
+    "caelestia-cli": "a6f5c172fed5505a12c24a08ae2de6952b2c9bba",
+    "mpvpaper": "722e4f19d16466d5e96650bc14294bbebe00c822"
+  },
+  "artifacts": {
+    "sddm_theme_conf_template_sha256": "66246b82cc4edf577df515f9ec5c6b7669a6f272483953bf9157da564287b1b6",
+    "wallfliper_sddm_sync_sha256": "442312a30b67576ee8e923ace0de56f74b329bf14dcac5cbfd364f2b375499bd",
+    "installed_sddm_theme_conf_sha256": "f9cc79850c7660617c6da5eb33ecf8d2b0d61cf0ac5e9f6eba5a29fdb19398e5",
+    "generated_sddm_theme_conf_sha256": "f23b514854946b45e9ff0e3c4a624e32181a3fc060093a33e7c97463b713d7dc",
+    "reference_wallpaper": "swiss-alps-cold-mountains-silhouette-5k-ds-1920x1080.jpg",
+    "reference_wallpaper_sha256": "9fe9828108f3a9456c7279d4677542c1990536df7eb4a31bd7d58338fa6f1667"
+  },
+  "known_gaps": [
+    "caelestia-cli tarball sha256 not yet recorded",
+    "quickshell-git full commit not yet recorded (only package version + 9b0f339 prefix)",
+    "local Caelestia shell base is proxied by the packaged /etc/xdg tree, not verified byte-for-byte against the v2.5.0 tarball",
+    "installed SDDM theme.conf colours are stale relative to ~/.local/state/caelestia/theme/sddm-theme.conf",
+    "/etc/sudoers is unreadable without a password; NOPASSWD rule source unconfirmed",
+    "Anurati font (used by DesktopClock) provenance not resolved",
+    "Android SDK / Unity / TLauncher / JetBrains app data are not captured"
+  ]
+}

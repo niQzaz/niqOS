@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "project": "niqOS",
+  "updated_at": "2026-12-08",
+  "branch": "main",
+  "phase": "NIQ-01",
+  "phase_status": "READY_FOR_REVIEW",
+  "principles": [
+    "read-only until an explicit install step",
+    "preserve local modifications verbatim",
+    "pin upstream sources; never rely on latest",
+    "no secrets, personal media or app data",
+    "honest status: no untested claim of full reproducibility"
+  ],
+  "milestones": [
+    { "id": "NIQ-00", "title": "Deep read-only audit", "status": "ACCEPTED" },
+    { "id": "NIQ-01", "title": "Safe configuration preservation", "status": "READY_FOR_REVIEW" },
+    { "id": "NIQ-02", "title": "Installer MVP", "status": "NOT_STARTED" },
+    { "id": "NIQ-03", "title": "SDDM colour sync and theme automation", "status": "NOT_STARTED" },
+    { "id": "NIQ-04", "title": "Wallfliper lifecycle", "status": "NOT_STARTED" },
+    { "id": "NIQ-05", "title": "Caelestia shell override maintenance", "status": "NOT_STARTED" },
+    { "id": "NIQ-06", "title": "Hardening", "status": "NOT_STARTED" },
+    { "id": "NIQ-07", "title": "Reproducibility verification", "status": "NOT_STARTED" },
+    { "id": "NIQ-08", "title": "Documentation and onboarding", "status": "PARTIAL" },
+    { "id": "NIQ-09", "title": "Backup and rollback", "status": "NOT_STARTED" },
+    { "id": "NIQ-10", "title": "Release v0.1", "status": "NOT_STARTED" }
+  ],
+  "reference_system": {
+    "hostname": "arch-laptop",
+    "user": "niq",
+    "home": "/home/niq",
+    "kernel": "7.3.7-arch1-1",
+    "session": "Hyprland (start-hyprland via SDDM)",
+    "packages_total": 1145
+  },
+  "verification": {
+    "patches_apply": true,
+    "capture_idempotent": true,
+    "localize_clean": true,
+    "manifest": "manifest/manifest.json",
+    "secret_scan": "pending final run",
+    "live_environment_modified": false
+  },
+  "blockers": [
+    "/etc/sudoers unreadable without a password; only sudo -n -l evidence",
+    "caelestia-cli tarball sha256 and full quickshell-git commit unrecorded",
+    "local Caelestia shell base not byte-verified against v2.5.0 tarball",
+    "Anurati font provenance/license unresolved",
+    "SDDM theme.conf colour sync not wired",
+    "restore delay uses '&' instead of '&&' (behaviour preserved)"
+  ],
+  "next_actions": [
+    "Review NIQ-01 artifacts and answer open questions in docs/audit/RISKS.md",
+    "Design NIQ-02 dry-run installer for a fresh VM",
+    "Implement NIQ-03 colour sync with a strict theme.conf whitelist"
+  ]
+}

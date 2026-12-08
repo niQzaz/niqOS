@@ -1,0 +1,30 @@
+# Exact core toolchain versions that shape the desktop.
+# Snapshot 2026-12-08T19:06:40Z on arch-laptop. Not a dependency list.
+hyprland 0.57.2-3
+caelestia-shell 2.5.0-1
+caelestia-cli 1.1.3-1
+quickshell-git 0.3.2.r11.g9b0f339-1
+sddm 0.21.0-7
+qt6-base 6.12.1-1
+qt6-declarative 6.12.1-1
+qt6-multimedia 6.12.1-1
+qt6-svg 6.12.1-1
+qt6-5compat 6.12.1-1
+layer-shell-qt 6.8.4-1
+pyside6 6.12.1-1
+python 3.14.10-1
+fish 4.9.3-1
+foot 1.28.0-2
+fuzzel 1.15.0-3
+awww 0.12.1-1
+mpvpaper 1.9-1
+ffmpeg 2:9.1-2
+paru 2.1.0-2
+libcava 1.0.0-1
+ttf-material-symbols-variable 2.874-1
+ttf-rubik-vf 2.3.0-3
+ttf-cascadia-code-nerd 3.5.1-2
+qt6-m3shapes-git r50.8a6fe89-1
+python-materialyoucolor 3.0.2-1
+networkmanager 1.58.1-3
+iwd 3.12-2
