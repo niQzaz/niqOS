@@ -1,0 +1,837 @@
+diff -ruN a/modules/background/Background.qml b/modules/background/Background.qml
+--- a/modules/background/Background.qml
++++ b/modules/background/Background.qml
+@@ -43,13 +43,13 @@
+                 id: wallpaper
+ 
+                 asynchronous: true
+-
+                 anchors.fill: parent
+                 active: Config.background.wallpaperEnabled
+ 
+                 sourceComponent: Wallpaper {}
+             }
+ 
++            // Optional full-screen visualiser (disabled by default in integrated config)
+             Visualiser {
+                 anchors.fill: parent
+                 screen: win.modelData
+@@ -65,89 +65,45 @@
+ 
+             anchors.margins: Tokens.padding.extraLargeIncreased
+             anchors.leftMargin: Tokens.padding.extraLargeIncreased + Tokens.sizes.bar.innerWidth + Math.max(Tokens.padding.small, Config.border.thickness)
++            anchors.verticalCenterOffset: state === "middle-center" ? Math.round(win.height * 0.25) : 0
+ 
+             state: Config.background.desktopClock.position
+             states: [
+                 State {
+                     name: "top-left"
+-
+-                    AnchorChanges {
+-                        target: clockLoader
+-                        anchors.top: parent.top
+-                        anchors.left: parent.left
+-                    }
++                    AnchorChanges { target: clockLoader; anchors.top: parent.top; anchors.left: parent.left }
+                 },
+                 State {
+                     name: "top-center"
+-
+-                    AnchorChanges {
+-                        target: clockLoader
+-                        anchors.top: parent.top
+-                        anchors.horizontalCenter: parent.horizontalCenter
+-                    }
++                    AnchorChanges { target: clockLoader; anchors.top: parent.top; anchors.horizontalCenter: parent.horizontalCenter }
+                 },
+                 State {
+                     name: "top-right"
+-
+-                    AnchorChanges {
+-                        target: clockLoader
+-                        anchors.top: parent.top
+-                        anchors.right: parent.right
+-                    }
++                    AnchorChanges { target: clockLoader; anchors.top: parent.top; anchors.right: parent.right }
+                 },
+                 State {
+                     name: "middle-left"
+-
+-                    AnchorChanges {
+-                        target: clockLoader
+-                        anchors.verticalCenter: parent.verticalCenter
+-                        anchors.left: parent.left
+-                    }
++                    AnchorChanges { target: clockLoader; anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left }
+                 },
+                 State {
+                     name: "middle-center"
+-
+-                    AnchorChanges {
+-                        target: clockLoader
+-                        anchors.verticalCenter: parent.verticalCenter
+-                        anchors.horizontalCenter: parent.horizontalCenter
+-                    }
++                    AnchorChanges { target: clockLoader; anchors.verticalCenter: parent.verticalCenter; anchors.horizontalCenter: parent.horizontalCenter }
+                 },
+                 State {
+                     name: "middle-right"
+-
+-                    AnchorChanges {
+-                        target: clockLoader
+-                        anchors.verticalCenter: parent.verticalCenter
+-                        anchors.right: parent.right
+-                    }
++                    AnchorChanges { target: clockLoader; anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right }
+                 },
+                 State {
+                     name: "bottom-left"
+-
+-                    AnchorChanges {
+-                        target: clockLoader
+-                        anchors.bottom: parent.bottom
+-                        anchors.left: parent.left
+-                    }
++                    AnchorChanges { target: clockLoader; anchors.bottom: parent.bottom; anchors.left: parent.left }
+                 },
+                 State {
+                     name: "bottom-center"
+-
+-                    AnchorChanges {
+-                        target: clockLoader
+-                        anchors.bottom: parent.bottom
+-                        anchors.horizontalCenter: parent.horizontalCenter
+-                    }
++                    AnchorChanges { target: clockLoader; anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter }
+                 },
+                 State {
+                     name: "bottom-right"
+-
+-                    AnchorChanges {
+-                        target: clockLoader
+-                        anchors.bottom: parent.bottom
+-                        anchors.right: parent.right
+-                    }
++                    AnchorChanges { target: clockLoader; anchors.bottom: parent.bottom; anchors.right: parent.right }
+                 }
+             ]
+ 
+diff -ruN a/modules/background/DesktopClock.qml b/modules/background/DesktopClock.qml
+--- a/modules/background/DesktopClock.qml
++++ b/modules/background/DesktopClock.qml
+@@ -1,150 +1,137 @@
+ pragma ComponentBehavior: Bound
+ 
+ import QtQuick
+-import QtQuick.Effects
+ import QtQuick.Layouts
++import Caelestia.Components
+ import Caelestia.Config
+-import Caelestia.I18n
++import Caelestia.Services
+ import qs.components
+ import qs.services
+ 
+ Item {
+     id: root
+ 
++    // Kept for compatibility with Background.qml loader
+     required property Item wallpaper
+     required property real absX
+     required property real absY
+ 
+     property real clockScale: Config.background.desktopClock.scale
+-    readonly property bool bgEnabled: Config.background.desktopClock.background.enabled
+-    readonly property bool blurEnabled: bgEnabled && Config.background.desktopClock.background.blur && !GameMode.enabled
+     readonly property bool invertColors: Config.background.desktopClock.invertColors
+     readonly property bool useLightSet: Colours.light ? !invertColors : invertColors
+-    readonly property color safePrimary: useLightSet ? Colours.palette.m3primaryContainer : Colours.palette.m3primary
+-    readonly property color safeSecondary: useLightSet ? Colours.palette.m3secondaryContainer : Colours.palette.m3secondary
+-    readonly property color safeTertiary: useLightSet ? Colours.palette.m3tertiaryContainer : Colours.palette.m3tertiary
++    readonly property color baseColor: "#ffffff"
++    readonly property color accentColor: useLightSet ? Colours.palette.m3primary : "#ffffff"
++    readonly property color dimColor: Qt.rgba(1, 1, 1, 0.86)
++
++    readonly property int visualiserBarCount: Math.max(32, Math.min(48, GlobalConfig.services.visualiserBars || 45))
++    readonly property var visualiserDisplayValues: {
++        const src = Audio.cava.values || [];
++        if (src.length > 0)
++            return src;
++        const vals = [];
++        for (let i = 0; i < visualiserBarCount; i++)
++            vals.push(0.045);
++        return vals;
++    }
++
++    readonly property string weekdayName: {
++        const d = new Date();
++        const names = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
++        return names[d.getDay()];
++    }
+ 
+-    implicitWidth: layout.implicitWidth + (Tokens.padding.large * 4 * root.clockScale)
+-    implicitHeight: layout.implicitHeight + (Tokens.padding.extraLargeIncreased * root.clockScale)
++    readonly property string dateLine: Qt.formatDateTime(new Date(), "d MMMM yyyy")
++    readonly property string timeLine: Qt.formatDateTime(new Date(), "HH:mm")
++
++    implicitWidth: layout.implicitWidth + (Tokens.padding.large * 2 * root.clockScale)
++    implicitHeight: layout.implicitHeight + (Tokens.padding.large * 2 * root.clockScale)
+ 
+     Item {
+         id: clockContainer
+-
+         anchors.fill: parent
+ 
+         layer.enabled: Config.background.desktopClock.shadow.enabled
+-        layer.effect: MultiEffect {
+-            shadowEnabled: true
+-            shadowColor: Colours.palette.m3shadow
+-            shadowOpacity: Config.background.desktopClock.shadow.opacity
+-            shadowBlur: Config.background.desktopClock.shadow.blur
+-        }
+-
+-        Loader {
+-            asynchronous: true
+-            anchors.fill: parent
+-            active: root.blurEnabled
+-
+-            sourceComponent: MultiEffect {
+-                source: ShaderEffectSource {
+-                    sourceItem: root.wallpaper
+-                    sourceRect: Qt.rect(root.absX, root.absY, root.width, root.height)
+-                }
+-                maskSource: backgroundPlate
+-                maskEnabled: true
+-                blurEnabled: true
+-                blur: 1
+-                blurMax: 64
+-                autoPaddingEnabled: false
+-            }
+-        }
+-
+-        StyledRect {
+-            id: backgroundPlate
+-
+-            visible: root.bgEnabled
+-            anchors.fill: parent
+-            radius: Tokens.rounding.extraLarge * root.clockScale
+-            opacity: Config.background.desktopClock.background.opacity
+-            color: Colours.palette.m3surface
+-
+-            layer.enabled: root.blurEnabled
+-        }
+ 
+-        RowLayout {
++        ColumnLayout {
+             id: layout
+-
+             anchors.centerIn: parent
+-            spacing: Tokens.spacing.large * root.clockScale
+-
+-            RowLayout {
+-                spacing: Tokens.spacing.small
++            spacing: Tokens.spacing.small * root.clockScale
+ 
+-                StyledText {
+-                    text: Time.hourStr
+-                    font: Tokens.font.clock.size(Tokens.font.headline.medium.pointSize * 3 * root.clockScale).weight(Font.Bold).build()
+-                    color: root.safePrimary
+-                }
++            StyledText {
++                id: dayText
++                Layout.alignment: Qt.AlignHCenter
++                text: root.weekdayName
++                color: root.baseColor
++                renderType: Text.NativeRendering
++                font.family: "Anurati"
++                font.pixelSize: Math.round(86 * root.clockScale)
++                font.letterSpacing: Math.round(8 * root.clockScale)
++                font.weight: Font.DemiBold
++                style: Text.Outline
++                styleColor: Qt.rgba(0, 0, 0, 0.18)
+ 
+-                StyledText {
+-                    text: ":"
+-                    font: Tokens.font.clock.size(Tokens.font.headline.medium.pointSize * 3 * root.clockScale).build()
+-                    color: root.safeTertiary
+-                    opacity: 0.8
+-                    Layout.topMargin: -Tokens.padding.large * 1.5 * root.clockScale
+-                }
+-
+-                StyledText {
+-                    text: Time.minuteStr
+-                    font: Tokens.font.clock.size(Tokens.font.headline.medium.pointSize * 3 * root.clockScale).weight(Font.Bold).build()
+-                    color: root.safeSecondary
+-                }
+-
+-                Loader {
+-                    asynchronous: true
+-                    Layout.alignment: Qt.AlignTop
+-                    Layout.topMargin: Tokens.padding.large * 1.4 * root.clockScale
+-
+-                    active: Units.twelveHourClock
+-                    visible: active
++                layer.enabled: Config.background.desktopClock.shadow.enabled
++            }
+ 
+-                    sourceComponent: StyledText {
+-                        text: Time.amPmStr
+-                        font: Tokens.font.clock.size(Tokens.font.title.medium.pointSize * root.clockScale).build()
+-                        color: root.safeSecondary
+-                    }
+-                }
++            StyledText {
++                Layout.alignment: Qt.AlignHCenter
++                text: root.dateLine
++                color: root.dimColor
++                font: Tokens.font.body.builders.large.size(Math.round(28 * root.clockScale)).weight(Font.Medium).build()
++                style: Text.Outline
++                styleColor: Qt.rgba(0, 0, 0, 0.14)
+             }
+ 
+-            StyledRect {
+-                Layout.fillHeight: true
+-                Layout.preferredWidth: 4 * root.clockScale
+-                Layout.topMargin: Tokens.spacing.large * root.clockScale
+-                Layout.bottomMargin: Tokens.spacing.large * root.clockScale
+-                radius: Tokens.rounding.full
+-                color: root.safePrimary
+-                opacity: 0.8
++            StyledText {
++                Layout.alignment: Qt.AlignHCenter
++                text: root.timeLine
++                color: root.baseColor
++                font: Tokens.font.clock.size(Math.round(44 * root.clockScale)).weight(Font.Bold).build()
++                style: Text.Outline
++                styleColor: Qt.rgba(0, 0, 0, 0.16)
+             }
+ 
+-            ColumnLayout {
+-                spacing: 0
++            Item {
++                id: visualiserContainer
++                Layout.alignment: Qt.AlignHCenter
++                Layout.topMargin: Math.round(Tokens.spacing.small * root.clockScale)
++                Layout.preferredWidth: Math.round(400 * root.clockScale)
++                Layout.preferredHeight: Math.round(48 * root.clockScale)
++                implicitWidth: Math.round(400 * root.clockScale)
++                implicitHeight: Math.round(48 * root.clockScale)
++                opacity: 0.7
++                visible: true
++                clip: false
+ 
+-                StyledText {
+-                    text: Time.format("MMMM").toUpperCase()
+-                    font: Tokens.font.clock.size(Tokens.font.title.medium.pointSize * root.clockScale).letterSpacing(4).weight(Font.Bold).build()
+-                    color: root.safeSecondary
+-                }
++                Loader {
++                    id: visualiserLoader
++                    anchors.fill: parent
++                    active: true
++                    asynchronous: true
+ 
+-                StyledText {
+-                    text: Time.format("dd")
+-                    font: Tokens.font.clock.size(Tokens.font.headline.medium.pointSize * root.clockScale).letterSpacing(2).weight(Font.Medium).build()
+-                    color: root.safePrimary
+-                }
++                    sourceComponent: Item {
++                        anchors.fill: parent
+ 
+-                StyledText {
+-                    text: Time.format("dddd")
+-                    font: Tokens.font.clock.size(Tokens.font.body.large.pointSize * root.clockScale).letterSpacing(2).build()
+-                    color: root.safeSecondary
++                        ServiceRef {
++                            service: Audio.cava
++                        }
++
++                        VisualiserBars {
++                            id: bars
++                            anchors.fill: parent
++                            values: root.visualiserDisplayValues
++                            primaryColor: "#ffffff"
++                            secondaryColor: Qt.rgba(1, 1, 1, 0.55)
++                            rounding: Math.max(2, Math.round(Tokens.rounding.small * root.clockScale))
++                            spacing: Math.max(1, Math.round(2 * root.clockScale))
++                            animationDuration: 120
++                        }
++
++                        FrameAnimation {
++                            running: (Audio.cava.values || []).length > 0 && bars && !bars.settled
++                            onTriggered: bars.advance(frameTime)
++                        }
++                    }
+                 }
+             }
+         }
+@@ -155,8 +142,10 @@
+     }
+ 
+     Behavior on implicitWidth {
+-        Anim {
+-            type: Anim.StandardSmall
+-        }
++        Anim { type: Anim.StandardSmall }
++    }
++
++    Behavior on implicitHeight {
++        Anim { type: Anim.StandardSmall }
+     }
+ }
+diff -ruN a/modules/launcher/Content.qml b/modules/launcher/Content.qml
+--- a/modules/launcher/Content.qml
++++ b/modules/launcher/Content.qml
+@@ -63,13 +63,12 @@
+ 
+         onAccepted: {
+             const currentItem = list.currentList?.currentItem;
+-            if (currentItem) {
+-                if (list.showWallpapers) {
+-                    if (Colours.scheme === "dynamic" && currentItem.modelData.path !== Wallpapers.actualCurrent)
+-                        Wallpapers.previewColourLock = true;
+-                    Wallpapers.setWallpaper(currentItem.modelData.path);
+-                    root.screenState.launcher = false;
+-                } else if (text.startsWith(GlobalConfig.launcher.actionPrefix)) {
++            if (list.showWallpapers) {
++                // Integrated flow: let Wallfliper manage wallpaper selection/rendering
++                Quickshell.execDetached(["python", "/home/niq/wallfliper/main.py"]);
++                root.screenState.launcher = false;
++            } else if (currentItem) {
++                if (text.startsWith(GlobalConfig.launcher.actionPrefix)) {
+                     if (text.startsWith(`${GlobalConfig.launcher.actionPrefix}calc `))
+                         currentItem.onClicked();
+                     else
+diff -ruN a/modules/nexus/pages/WallpaperAndStyle.qml b/modules/nexus/pages/WallpaperAndStyle.qml
+--- a/modules/nexus/pages/WallpaperAndStyle.qml
++++ b/modules/nexus/pages/WallpaperAndStyle.qml
+@@ -16,6 +16,9 @@
+ 
+     title: Tr.tr("Wallpaper & style")
+ 
++    readonly property bool hasPreview: WallfliperBridge.currentPreviewPath !== ""
++    readonly property bool previewIsError: !WallfliperBridge.wallpaperAvailable && WallfliperBridge.statusMessage !== ""
++
+     ColumnLayout {
+         anchors.horizontalCenter: parent.horizontalCenter
+         anchors.top: parent.top
+@@ -41,7 +44,8 @@
+ 
+             Loader {
+                 anchors.centerIn: parent
+-                opacity: Config.background.wallpaperEnabled ? 0 : 1
++                z: 2
++                opacity: root.hasPreview ? 0 : 1
+                 active: opacity > 0
+ 
+                 sourceComponent: ColumnLayout {
+@@ -49,41 +53,39 @@
+ 
+                     MaterialIcon {
+                         Layout.alignment: Qt.AlignHCenter
+-                        text: "hide_image"
++                        text: root.previewIsError ? "broken_image" : "image"
+                         color: Colours.palette.m3onSurfaceVariant
+                         fontStyle: Tokens.font.icon.extraLarge
+                     }
+ 
+                     StyledText {
+                         Layout.alignment: Qt.AlignHCenter
+-                        text: Tr.tr("Wallpaper disabled")
++                        text: root.previewIsError ? Tr.tr(WallfliperBridge.statusMessage)
++                             : !WallfliperBridge.wallpaperAvailable ? Tr.tr("No wallpaper selected")
++                             : Tr.tr("No preview available")
+                         color: Colours.palette.m3onSurfaceVariant
+                         font: Tokens.font.body.large
+                     }
+                 }
+ 
+                 Behavior on opacity {
+-                    Anim {
+-                        type: Anim.SlowEffects
+-                    }
++                    Anim { type: Anim.SlowEffects }
+                 }
+             }
+ 
+             Item {
+                 anchors.fill: parent
+-                opacity: Config.background.wallpaperEnabled ? 1 : 0
++                opacity: root.hasPreview ? 1 : 0
+ 
+                 Behavior on opacity {
+-                    Anim {
+-                        type: Anim.SlowEffects
+-                    }
++                    Anim { type: Anim.SlowEffects }
+                 }
+ 
+                 Loader {
+                     id: wallIndicatorLoader
+ 
+                     anchors.centerIn: parent
+-
++                    z: 2
+                     opacity: 0
+                     active: opacity > 0
+ 
+@@ -104,9 +106,7 @@
+                     }
+ 
+                     Behavior on opacity {
+-                        Anim {
+-                            type: Anim.DefaultEffects
+-                        }
++                        Anim { type: Anim.DefaultEffects }
+                     }
+                 }
+ 
+@@ -124,24 +124,88 @@
+                     id: wallImg
+ 
+                     anchors.fill: parent
+-                    source: Wallpapers.current
++                    source: WallfliperBridge.fileUrl(WallfliperBridge.currentPreviewPath)
+                     preventInit: wallIndicatorLoader.opacity > 0
+                     fadeOutAnim: Anim.DefaultEffects
+                     fadeInAnim: Anim.SlowEffects
+ 
+-                    onSourceChanged: wallLoadDebounceTimer.restart()
++                    onSourceChanged: {
++                        wallIndicatorLoader.opacity = 0;
++                        if (source)
++                            wallLoadDebounceTimer.restart();
++                    }
+ 
+                     onStatusChanged: {
+                         if (status === Image.Ready) {
+                             wallLoadDebounceTimer.stop();
+                             wallIndicatorLoader.opacity = 0;
++                        } else if (status === Image.Error) {
++                            wallLoadDebounceTimer.stop();
++                            wallIndicatorLoader.opacity = 0;
+                         }
+                     }
+                 }
++
++                Rectangle {
++                    anchors.fill: parent
++                    visible: wallImg.status === Image.Ready
++                    gradient: Gradient {
++                        GradientStop { position: 0.55; color: "transparent" }
++                        GradientStop { position: 1.0; color: Qt.rgba(0, 0, 0, 0.45) }
++                    }
++                }
++
++                RowLayout {
++                    anchors.left: parent.left
++                    anchors.right: parent.right
++                    anchors.bottom: parent.bottom
++                    anchors.margins: Tokens.padding.medium
++                    spacing: Tokens.spacing.small
++                    visible: WallfliperBridge.wallpaperAvailable
++
++                    StyledRect {
++                        visible: WallfliperBridge.isVideoWallpaper
++                        implicitWidth: videoRow.implicitWidth + Tokens.padding.medium * 2
++                        implicitHeight: videoRow.implicitHeight + Tokens.padding.small * 2
++                        color: Qt.rgba(0, 0, 0, 0.35)
++                        radius: Tokens.rounding.full
++
++                        RowLayout {
++                            id: videoRow
++                            anchors.centerIn: parent
++                            spacing: Tokens.spacing.extraSmall
++
++                            MaterialIcon {
++                                text: "movie"
++                                color: "#ffffff"
++                                fontStyle: Tokens.font.icon.small
++                            }
++
++                            StyledText {
++                                text: Tr.tr("Video")
++                                color: "#ffffff"
++                                font: Tokens.font.label.medium
++                            }
++                        }
++                    }
++
++                    Item { Layout.fillWidth: true }
++
++                    StyledText {
++                        Layout.fillWidth: true
++                        horizontalAlignment: Text.AlignRight
++                        text: WallfliperBridge.basename(WallfliperBridge.currentWallpaperPath)
++                        color: "#ffffff"
++                        font: Tokens.font.body.small
++                        elide: Text.ElideMiddle
++                        style: Text.Outline
++                        styleColor: Qt.rgba(0, 0, 0, 0.35)
++                    }
++                }
+             }
+         }
+ 
+-        ButtonRow {
++        RowLayout {
+             Layout.alignment: Qt.AlignHCenter
+             spacing: Tokens.spacing.small
+ 
+@@ -154,8 +218,19 @@
+                 type: IconTextButton.Tonal
+                 horizontalPadding: Tokens.padding.extraLarge
+                 verticalPadding: Tokens.padding.medium
+-                disabled: !Config.background.wallpaperEnabled
+-                onClicked: root.nState.openSubPage(1) // Wallpaper page
++                onClicked: WallfliperBridge.openWallfliper()
++            }
++
++            IconTextButton {
++                icon: "sync"
++                text: Tr.tr("Resync")
++                font: Tokens.font.body.large
++                isRound: true
++                shapeMorph: true
++                type: IconTextButton.Tonal
++                horizontalPadding: Tokens.padding.extraLarge
++                verticalPadding: Tokens.padding.medium
++                onClicked: WallfliperBridge.restoreWallfliper()
+             }
+ 
+             IconTextButton {
+@@ -171,11 +246,40 @@
+             }
+         }
+ 
+-        ToggleRow {
++        ConnectedRect {
++            Layout.fillWidth: true
+             first: true
+-            text: Tr.tr("Display wallpaper")
+-            checked: Config.background.wallpaperEnabled
+-            onToggled: GlobalConfig.background.wallpaperEnabled = checked
++            implicitHeight: infoColumn.implicitHeight + Tokens.padding.medium * 2
++
++            Column {
++                id: infoColumn
++                anchors.left: parent.left
++                anchors.right: parent.right
++                anchors.verticalCenter: parent.verticalCenter
++                anchors.leftMargin: Tokens.padding.largeIncreased
++                anchors.rightMargin: Tokens.padding.largeIncreased
++                spacing: 2
++
++                StyledText {
++                    anchors.left: parent.left
++                    anchors.right: parent.right
++                    text: Tr.tr("Wallpaper manager")
++                    font: Tokens.font.body.small
++                    elide: Text.ElideRight
++                }
++
++                StyledText {
++                    anchors.left: parent.left
++                    anchors.right: parent.right
++                    text: WallfliperBridge.wallpaperAvailable
++                        ? Tr.tr("Managed externally by Wallfliper (%1)").arg(WallfliperBridge.isVideoWallpaper ? "video" : "image")
++                        : Tr.tr("Managed externally by Wallfliper (no current wallpaper)")
++                    color: Colours.palette.m3outline
++                    font: Tokens.font.label.small
++                    elide: Text.ElideRight
++                    wrapMode: Text.WordWrap
++                }
++            }
+         }
+ 
+         ToggleRow {
+diff -ruN a/services/WallfliperBridge.qml b/services/WallfliperBridge.qml
+--- a/services/WallfliperBridge.qml
++++ b/services/WallfliperBridge.qml
+@@ -0,0 +1,162 @@
++pragma Singleton
++
++import QtQuick
++import Quickshell
++import Quickshell.Io
++
++Singleton {
++    id: root
++
++    readonly property string home: Quickshell.env("HOME")
++    readonly property string statePath: `${home}/.config/wallfliper/state.json`
++    readonly property string thumbIndexPath: `${home}/.cache/wallfliper/thumbnails/index.json`
++    readonly property string previewIndexPath: `${home}/.cache/wallfliper/previews/index.json`
++    readonly property string firstframeIndexPath: `${home}/.cache/wallfliper/firstframes/index.json`
++    readonly property string videoFrameFallback: `${home}/.cache/wallfliper/caelestia-video-frame.png`
++
++    property string currentWallpaperPath: ""
++    property string currentWallpaperKind: ""
++    property bool wallpaperAvailable: false
++    property bool isVideoWallpaper: false
++    property string currentPreviewPath: ""
++    property string statusMessage: ""
++
++    function basename(p: string): string {
++        if (!p)
++            return "";
++        const parts = p.split("/");
++        return parts[parts.length - 1] || p;
++    }
++
++    function fileUrl(p: string): string {
++        if (!p)
++            return "";
++        if (p.startsWith("file://"))
++            return p;
++        return "file://" + p;
++    }
++
++    function parseIndex(text: string): var {
++        try {
++            const obj = JSON.parse(text || "{}");
++            return obj && typeof obj === "object" ? obj : ({});
++        } catch (e) {
++            return ({});
++        }
++    }
++
++    function findBySrc(indexObj: var, src: string, dir: string, ext: string): string {
++        if (!src || !indexObj)
++            return "";
++        for (const digest in indexObj) {
++            try {
++                if (indexObj[digest] && indexObj[digest].src === src)
++                    return `${dir}/${digest}.${ext}`;
++            } catch (e) {
++            }
++        }
++        return "";
++    }
++
++    function recomputePreview(): void {
++        const path = root.currentWallpaperPath;
++        const kind = root.currentWallpaperKind;
++        let preview = "";
++
++        if (path && kind === "image") {
++            preview = path;
++        } else if (path && kind === "video") {
++            const previews = parseIndex(previewIndexView.text());
++            const firstframes = parseIndex(firstframeIndexView.text());
++            const thumbs = parseIndex(thumbIndexView.text());
++            preview = findBySrc(previews, path, `${home}/.cache/wallfliper/previews`, "webp")
++                || findBySrc(firstframes, path, `${home}/.cache/wallfliper/firstframes`, "png")
++                || findBySrc(thumbs, path, `${home}/.cache/wallfliper/thumbnails`, "jpg")
++                || root.videoFrameFallback;
++        } else if (path) {
++            const thumbs = parseIndex(thumbIndexView.text());
++            preview = findBySrc(thumbs, path, `${home}/.cache/wallfliper/thumbnails`, "jpg") || path;
++        }
++
++        root.currentPreviewPath = preview;
++        root.wallpaperAvailable = path !== "";
++        root.isVideoWallpaper = kind === "video";
++
++        if (!path)
++            root.statusMessage = "No Wallfliper wallpaper state";
++        else if (kind === "video" && !preview)
++            root.statusMessage = "Video wallpaper (no preview available)";
++        else if (kind === "video")
++            root.statusMessage = "Video wallpaper";
++        else
++            root.statusMessage = "";
++    }
++
++    function applyState(text: string): void {
++        try {
++            const obj = JSON.parse((text || "").trim() || "{}");
++            const path = (obj && obj.path) ? String(obj.path) : "";
++            const kind = (obj && obj.kind) ? String(obj.kind) : "";
++            root.currentWallpaperPath = path;
++            root.currentWallpaperKind = kind;
++        } catch (e) {
++            root.currentWallpaperPath = "";
++            root.currentWallpaperKind = "";
++            root.statusMessage = "Failed to read Wallfliper state";
++        }
++        recomputePreview();
++    }
++
++    function openWallfliper(): void {
++        Quickshell.execDetached(["python", `${home}/wallfliper/main.py`]);
++    }
++
++    function restoreWallfliper(): void {
++        Quickshell.execDetached(["python", `${home}/wallfliper/main.py`, "--restore"]);
++    }
++
++    FileView {
++        id: stateView
++        path: root.statePath
++        watchChanges: true
++        printErrors: false
++        onFileChanged: reload()
++        onLoaded: root.applyState(text())
++        onLoadFailed: {
++            root.currentWallpaperPath = "";
++            root.currentWallpaperKind = "";
++            root.statusMessage = "Wallfliper state unavailable";
++            root.recomputePreview();
++        }
++    }
++
++    FileView {
++        id: thumbIndexView
++        path: root.thumbIndexPath
++        watchChanges: true
++        printErrors: false
++        onFileChanged: reload()
++        onLoaded: root.recomputePreview()
++        onLoadFailed: root.recomputePreview()
++    }
++
++    FileView {
++        id: previewIndexView
++        path: root.previewIndexPath
++        watchChanges: true
++        printErrors: false
++        onFileChanged: reload()
++        onLoaded: root.recomputePreview()
++        onLoadFailed: root.recomputePreview()
++    }
++
++    FileView {
++        id: firstframeIndexView
++        path: root.firstframeIndexPath
++        watchChanges: true
++        printErrors: false
++        onFileChanged: reload()
++        onLoaded: root.recomputePreview()
++        onLoadFailed: root.recomputePreview()
++    }
++}
+diff -ruN a/services/qmldir b/services/qmldir
+--- a/services/qmldir
++++ b/services/qmldir
+@@ -0,0 +1,19 @@
++module qs.services
++singleton Audio 1.0 Audio.qml
++singleton Brightness 1.0 Brightness.qml
++singleton Colours 1.0 Colours.qml
++singleton GameMode 1.0 GameMode.qml
++singleton Hypr 1.0 Hypr.qml
++singleton IdleInhibitor 1.0 IdleInhibitor.qml
++singleton Nmcli 1.0 Nmcli.qml
++NotifData 1.0 NotifData.qml
++singleton Notifs 1.0 Notifs.qml
++singleton Players 1.0 Players.qml
++singleton Recorder 1.0 Recorder.qml
++singleton Screens 1.0 Screens.qml
++singleton ShellState 1.0 ShellState.qml
++singleton Time 1.0 Time.qml
++singleton VPN 1.0 VPN.qml
++singleton WallfliperBridge 1.0 WallfliperBridge.qml
++singleton Wallpapers 1.0 Wallpapers.qml
++singleton Weather 1.0 Weather.qml

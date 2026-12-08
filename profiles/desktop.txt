@@ -1,0 +1,118 @@
+# Core desktop reproduction profile
+# Compositor, Caelestia shell/CLI, SDDM, audio, fonts, and the minimum toolset
+# needed for the captured configuration to behave like the reference machine.
+# Transitive dependencies are resolved by the package manager.
+#
+# Install: paru -S --needed $(grep -vE '^[[:space:]]*(#|$)' profiles/desktop.txt)
+
+# --- base system ---
+base
+base-devel
+linux
+linux-firmware
+sudo
+git
+networkmanager
+bluez
+bluez-utils
+polkit
+polkit-gnome
+upower
+power-profiles-daemon
+zram-generator
+
+# --- audio ---
+pipewire
+pipewire-audio
+pipewire-pulse
+wireplumber
+pwvucontrol
+
+# --- Wayland / Hyprland ---
+hyprland
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+xdg-desktop-portal-hyprland
+xdg-user-dirs
+xdg-utils
+layer-shell-qt
+qt6-wayland
+qt6-base
+qt6-declarative
+qt6-svg
+qt6-5compat
+qt6-multimedia
+qt6-imageformats
+qt6-m3shapes-git
+
+# --- Caelestia ---
+quickshell-git
+caelestia-shell
+caelestia-cli
+caelestia-firefox-theme
+python-materialyoucolor
+
+# --- SDDM ---
+sddm
+
+# --- fonts ---
+ttf-material-symbols-variable
+ttf-rubik-vf
+ttf-cascadia-code-nerd
+ttf-jetbrains-mono-nerd
+ttf-nerd-fonts-symbols
+noto-fonts
+noto-fonts-emoji
+# Anurati is used by the custom DesktopClock and is NOT in the official repos.
+# See docs/audit/LOCAL_CHANGES.md before switching the clock to a repo font.
+
+# --- wallpapers ---
+awww
+mpvpaper
+ffmpeg
+
+# --- daily shell / GUI basics ---
+fish
+foot
+fuzzel
+fastfetch
+btop
+micro
+thunar
+thunar-volman
+gvfs
+starship
+eza
+zoxide
+direnv
+cliphist
+wl-clipboard
+trash-cli
+jq
+ripgrep
+bat
+lazygit
+ydotool
+hyprpicker
+
+# --- theming ---
+adw-gtk-theme
+papirus-icon-theme
+papirus-folders
+qtengine
+frameworkintegration
+darkly-bin
+
+# --- wallfliper runtime ---
+python
+pyside6
+libcava
+
+# --- Caelestia shell optional but enabled services ---
+ddcutil
+brightnessctl
+libqalculate
+lm_sensors
+aubio
+swappy
+bash

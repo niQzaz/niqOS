@@ -1,0 +1,83 @@
+{
+    "appearance": {
+        "transparency": {
+            "enabled": true
+        }
+    },
+    "background": {
+        "desktopClock": {
+            "background": {
+                "blur": false,
+                "enabled": false,
+                "opacity": 0
+            },
+            "enabled": false,
+            "invertColors": false,
+            "position": "middle-center",
+            "scale": 1,
+            "shadow": {
+                "blur": 0.7,
+                "enabled": true,
+                "opacity": 0.55
+            }
+        },
+        "enabled": true,
+        "visualiser": {
+            "autoHide": true,
+            "blur": false,
+            "enabled": false,
+            "rounding": 1,
+            "spacing": 1
+        },
+        "wallpaperEnabled": false
+    },
+    "bar": {
+        "clock": {
+            "background": false,
+            "showDate": true,
+            "showIcon": false,
+            "showSeconds": false
+        },
+        "dragThreshold": 20,
+        "showOnHover": true,
+        "statusIcons": [
+            {
+                "enabled": true,
+                "id": "lockStatus"
+            },
+            {
+                "enabled": false,
+                "id": "audio"
+            },
+            {
+                "enabled": false,
+                "id": "microphone"
+            },
+            {
+                "enabled": false,
+                "id": "kbLayout"
+            },
+            {
+                "enabled": true,
+                "id": "bluetooth"
+            },
+            {
+                "enabled": true,
+                "id": "network"
+            },
+            {
+                "enabled": true,
+                "id": "battery"
+            }
+        ]
+    },
+    "dashboard": {
+        "enabled": true
+    },
+    "paths": {
+        "wallpaperDir": "~/Pictures/wallpapers"
+    },
+    "utilities": {
+        "enabled": true
+    }
+}

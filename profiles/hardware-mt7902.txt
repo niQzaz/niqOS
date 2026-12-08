@@ -1,0 +1,13 @@
+# Hardware profile: MediaTek MT7902 Wi-Fi (mt7921e)
+# Reference machine works around MT7902 ASPM/power-save issues with:
+#   - modprobe options  (configs/hardware/mt7902/modprobe.d/mt7921e.conf)
+#   - iwd backend       (configs/hardware/mt7902/NetworkManager/iwd.conf)
+#   - wifi.powersave=2  (configs/hardware/mt7902/NetworkManager/wifi-powersave.conf)
+#   - user wifi-watch   (configs/hardware/mt7902/systemd/user/wifi-watch.service)
+#
+# Install: paru -S --needed $(grep -vE '^[[:space:]]*(#|$)' profiles/hardware-mt7902.txt)
+# Then apply the captured config files (see docs/REPRODUCIBILITY.md).
+
+linux-firmware
+networkmanager
+iwd

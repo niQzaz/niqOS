@@ -1,0 +1,10 @@
+# Paths and globs excluded from manifest generation and secret scanning.
+# One per line; '#' starts a comment. Patterns are shell globs relative to the
+# repository root.
+.git/
+build/
+__pycache__/
+*.pyc
+*.pyo
+manifest/manifest.json
+.DS_Store

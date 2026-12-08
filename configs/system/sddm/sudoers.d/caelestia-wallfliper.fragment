@@ -1,0 +1,17 @@
+# Proposed narrow sudoers rule for the Wallfliper -> SDDM sync.
+#
+# The reference machine has this rule (plus a much broader `ALL` NOPASSWD rule
+# that must NOT be reproduced). The trailing "" means "no arguments allowed".
+#
+# __USER__ is a placeholder: replace it with the target login name at install
+# time. This file is invalid as-is on purpose, so it cannot be installed by
+# accident.
+#
+# Install (after review), as root:
+#   install -o root -g root -m 0440 \
+#     <localized>/caelestia-wallfliper.fragment \
+#     /etc/sudoers.d/caelestia-wallfliper
+#   sed -i 's/__USER__/<login>/' /etc/sudoers.d/caelestia-wallfliper
+#   visudo -cf /etc/sudoers.d/caelestia-wallfliper
+#
+__USER__ ALL=(root) NOPASSWD: /usr/local/sbin/wallfliper-sddm-sync ""

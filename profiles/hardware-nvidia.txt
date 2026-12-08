@@ -1,0 +1,11 @@
+# Hardware profile: NVIDIA GPU (UNVERIFIED template)
+# Not validated on the reference machine (it has an AMD Radeon iGPU).
+# The exact driver branch (nvidia-open vs nvidia, DKMS vs prebuilt) depends on
+# the card; choose deliberately. Review before use.
+#
+# Install: paru -S --needed $(grep -vE '^[[:space:]]*(#|$)' profiles/hardware-nvidia.txt)
+
+linux-firmware
+nvidia-open-dkms
+nvidia-utils
+nvidia-settings

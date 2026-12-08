@@ -1,0 +1,3 @@
+# This file contains fish universal variable definitions.
+# VERSION: 3.0
+SETUVAR fish_user_paths:/opt/android\x2dstudio/jbr/bin\x1e/home/niq/Android/Sdk/emulator\x1e/home/niq/Android/Sdk/platform\x2dtools\x1e/home/niq/Android/Sdk/cmdline\x2dtools/latest/bin\x1e/home/niq/\x2elocal/bin\x1e/home/niq/\x2elocal/share/npm/bin\x1e/opt/rocm/bin

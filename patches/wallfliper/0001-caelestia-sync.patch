@@ -1,0 +1,239 @@
+diff --git a/core/backends/wlroots.py b/core/backends/wlroots.py
+index 377d3b3..58bbf0f 100644
+--- a/core/backends/wlroots.py
++++ b/core/backends/wlroots.py
+@@ -115,12 +115,31 @@ class WlrootsBackend(WallpaperBackend):
+ 
+     def set_image(self, path: Path, transition: ImageTransition | None = None) -> None:
+         self._cancel_pending_transition()  # a pending video must not map over the image
+-        self._stop_video()
++        old_pids = self._mpvpaper_pids()
+         tool = self._resolve(_SWWW_CANDIDATES)
+         self._ensure_daemon(tool)
++
+         if transition is not None:
+             transition = tr.resolve(transition)
+-        self._run([tool, "img", *self._transition_args(transition), str(path)])
++
++        result = self._run(
++            [tool, "img", *self._transition_args(transition), str(path)],
++            check=False,
++        )
++
++        if result.returncode == 0:
++            if old_pids:
++                self._kill_pids(old_pids)
++            else:
++                self._stop_video()
++
++            try:
++                from ..integrations import sync_to_caelestia
++
++                sync_to_caelestia(path, "image")
++            except Exception:
++                pass
++
+ 
+     @staticmethod
+     def _transition_args(transition: ImageTransition | None) -> list[str]:
+@@ -167,10 +186,22 @@ class WlrootsBackend(WallpaperBackend):
+             and len(self._groups_of(old_pids)) == 1
+             and any(self._video_path_of(pid) == str(path) for pid in old_pids)
+         ):
++            try:
++                from ..integrations import sync_to_caelestia
++
++                sync_to_caelestia(path, "video")
++            except Exception:
++                pass
+             return
+         if transition is not None and self._transition_into_video(
+             path, transition, old_pids, mpvpaper
+         ):
++            try:
++                from ..integrations import sync_to_caelestia
++
++                sync_to_caelestia(path, "video")
++            except Exception:
++                pass
+             return
+         # Hard cut (restore on login, or no ffmpeg/swww to fake a transition).
+         # -p: auto-pause when hidden (the MVP fullscreen auto-pause).
+@@ -182,6 +213,12 @@ class WlrootsBackend(WallpaperBackend):
+             # once the new surface has mapped — a seamless swap. Detached so it
+             # outlives our GUI, which exits immediately after Enter.
+             self._retire_pids(old_pids)
++        try:
++            from ..integrations import sync_to_caelestia
++
++            sync_to_caelestia(path, "video")
++        except Exception:
++            pass
+ 
+     def _transition_into_video(
+         self,
+@@ -207,32 +244,28 @@ class WlrootsBackend(WallpaperBackend):
+         swww = self._resolve_optional(_SWWW_CANDIDATES)
+         if swww is None:
+             return False
+-        # cached_only: don't run ffmpeg on the GUI thread at apply. A not-yet-warmed
+-        # clip degrades to a hard cut instead of freezing the overlay.
++
+         frame = first_frame(path, cached_only=True)
+         if frame is None:
+             return False
++
+         try:
+             self._ensure_daemon(swww)
+         except BackendError:
+-            return False  # daemon won't start → fall back to a plain hard cut
+-        # Resolve the preset once so the swww flags below and the driver's
+-        # unpause timing agree on the same concrete animation (see tr.resolve).
++            return False
++
+         transition = tr.resolve(transition)
+-        # Dispatch the transition *before* retiring the old video. swww img returns
+-        # as soon as the daemon accepts the frame (it animates asynchronously), so
+-        # killing mpvpaper right after reveals a wipe that is already painting — no
+-        # blank-background flash on a video->video switch (swww's surface is stale
+-        # there). If swww itself fails (daemon/compositor hiccup), bail so the
+-        # caller falls back to a hard cut instead of dropping the current wallpaper
+-        # onto a frame that never rendered.
+-        if self._run(
++
++        result = self._run(
+             [swww, "img", *self._transition_args(transition), str(frame)],
+             check=False,
+-        ).returncode != 0:
++        )
++        if result.returncode != 0:
+             return False
++
+         if old_pids:
+-            self._kill_pids(old_pids)  # reveal swww so its transition shows
++            self._kill_pids(old_pids)
++
+         instant = transition.type in ("none", "simple")
+         duration = 0.0 if instant else transition.duration
+         sock = self._ipc_socket_path()
+@@ -249,7 +282,7 @@ class WlrootsBackend(WallpaperBackend):
+         )
+         # The driver runs in its own process: it launches mpvpaper paused on the
+         # first frame partway through the transition (overlapping cold-start) and
+-        # unpauses it over IPC the instant the duration elapses — so motion begins
++        # unpauses it over IPC the instant the duration has elapsed — so motion begins
+         # exactly when the animation ends, not a cold-start later. Tracked so a
+         # quick follow-up apply can cancel it before it maps a now-stale video.
+         self._pending_driver = self._spawn_detached(
+@@ -504,18 +537,19 @@ class WlrootsBackend(WallpaperBackend):
+ 
+     @classmethod
+     def _retire_pids(cls, pids: list[int]) -> None:
+-        """Kill the given mpvpaper instances after the swap delay, detached.
+-
+-        The delay lets the freshly launched mpvpaper map its surface before we
+-        remove the old one, so swww's background never shows through the seam.
+-        Runs in its own session so it survives our GUI exiting right after apply.
+-        """
++        """Kill only the given mpvpaper instances after the swap delay."""
+         groups = cls._groups_of(pids)
+         if not groups:
+             return
+-        targets = " ".join(f"-{gid}" for gid in groups)  # negative = process group
++
++        targets = " ".join(f"-{gid}" for gid in groups)
+         subprocess.Popen(
+-            ["sh", "-c", f"sleep {_VIDEO_SWAP_DELAY_S}; kill -- {targets} 2>/dev/null"],
++            [
++                "sh",
++                "-c",
++                f"sleep {_VIDEO_SWAP_DELAY_S}; "
++                f"kill -TERM -- {targets} 2>/dev/null || true",
++            ],
+             stdout=subprocess.DEVNULL,
+             stderr=subprocess.DEVNULL,
+             stdin=subprocess.DEVNULL,
+diff --git a/core/integrations.py b/core/integrations.py
+index 46cc03c..3006c55 100644
+--- a/core/integrations.py
++++ b/core/integrations.py
+@@ -95,6 +95,79 @@ def _next_frame_path() -> Path:
+     return b if a.stat().st_mtime >= b.stat().st_mtime else a
+ 
+ 
++def sync_to_caelestia(path: Path, kind: WallpaperKind = "image") -> None:
++    """Sync wallpaper state/scheme to Caelestia (best-effort).
++
++    For images, use `caelestia wallpaper -f` directly.
++    For videos, derive scheme from an extracted still frame (CLI rejects video
++    paths), then restore Caelestia's wallpaper path file to the actual video so
++    state remains meaningful for consumers that read it.
++    """
++    caelestia = shutil.which("caelestia")
++    if not caelestia:
++        return
++
++    try:
++        if kind == "video":
++            frame = _ensure_video_frame(path)
++            if frame is None:
++                return
++            quoted = shlex.quote(str(frame))
++            # Apply frame as wallpaper input for dynamic scheme generation, then
++            # point Caelestia's path record back to the actual video file.
++            video_path = shlex.quote(str(path))
++            state_path = Path.home() / ".local/state/caelestia/wallpaper/path.txt"
++            cmd = (
++                f"{shlex.quote(caelestia)} wallpaper -f {quoted} >/dev/null 2>&1; "
++                f"mkdir -p {shlex.quote(str(state_path.parent))}; "
++                f"printf %s {video_path} > {shlex.quote(str(state_path))}"
++            )
++            subprocess.Popen(
++                ["sh", "-c", cmd],
++                stdout=subprocess.DEVNULL,
++                stderr=subprocess.DEVNULL,
++                stdin=subprocess.DEVNULL,
++                start_new_session=True,
++            )
++            return
++
++        quoted = shlex.quote(str(path))
++        subprocess.Popen(
++            [caelestia, "wallpaper", "-f", str(path)],
++            stdout=subprocess.DEVNULL,
++            stderr=subprocess.DEVNULL,
++            stdin=subprocess.DEVNULL,
++            start_new_session=True,
++        )
++    except Exception:
++        pass
++
++
++def _ensure_video_frame(path: Path) -> Path | None:
++    """Extract/reuse a representative frame for video theming/scheme sync."""
++    if not shutil.which("ffmpeg"):
++        return None
++    frame = cache_dir() / "caelestia-video-frame.png"
++    try:
++        frame.parent.mkdir(parents=True, exist_ok=True)
++        cmd = [
++            "ffmpeg", "-y", "-ss", "1", "-i", str(path),
++            "-frames:v", "1", "-update", "1", str(frame),
++        ]
++        r = subprocess.run(
++            cmd,
++            stdout=subprocess.DEVNULL,
++            stderr=subprocess.DEVNULL,
++            stdin=subprocess.DEVNULL,
++            timeout=20,
++        )
++        if r.returncode == 0 and frame.exists() and frame.stat().st_size > 0:
++            return frame
++    except Exception:
++        return None
++    return None
++
++
+ def _spawn(command: str) -> None:
+     """Fire-and-forget a shell command: detached, output and errors discarded."""
+     try:

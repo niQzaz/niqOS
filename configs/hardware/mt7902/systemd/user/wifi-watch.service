@@ -1,0 +1,13 @@
+
+[Unit]
+Description=Wi-Fi Diagnostic Monitor
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/bash %h/.local/bin/wifi-watch.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+

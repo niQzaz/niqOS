@@ -1,0 +1,35 @@
+# Development profile (optional, on top of desktop.txt)
+# Editors, toolchains and IDE/VM apps that are explicitly installed on the
+# reference machine. Not required to reproduce the desktop.
+#
+# Install: paru -S --needed $(grep -vE '^[[:space:]]*(#|$)' profiles/development.txt)
+
+git
+git-lfs
+github-cli
+lazygit
+neovim
+vim
+micro
+ripgrep
+fd
+jq
+nodejs
+npm
+python
+python-pip
+python-pillow
+pyside6
+qtcreator
+pycharm-community-edition
+android-studio
+android-tools
+blender
+unityhub
+tlauncher-installer
+tesseract
+tesseract-data-eng
+tesseract-data-rus
+wayvnc
+rustdesk
+flatpak

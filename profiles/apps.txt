@@ -1,0 +1,18 @@
+# Applications profile (optional)
+# User-facing apps explicitly installed on the reference machine.
+#
+# Install: paru -S --needed $(grep -vE '^[[:space:]]*(#|$)' profiles/apps.txt)
+
+firefox
+libreoffice-fresh
+libreoffice-fresh-ru
+telegram-desktop
+obsidian
+amberol
+filelight
+dolphin
+yt-dlp
+chatgpt-bin
+claude-desktop
+openai-codex
+throne

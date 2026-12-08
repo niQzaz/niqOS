@@ -1,0 +1,10 @@
+# Hardware profile: Intel GPU (UNVERIFIED template)
+# Not validated on the reference machine (it has an AMD Radeon iGPU).
+# Review before use.
+#
+# Install: paru -S --needed $(grep -vE '^[[:space:]]*(#|$)' profiles/hardware-intel.txt)
+
+linux-firmware
+mesa
+vulkan-intel
+intel-media-driver

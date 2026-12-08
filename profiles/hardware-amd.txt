@@ -1,0 +1,7 @@
+# Hardware profile: AMD CPU + AMD Radeon GPU (reference machine: Ryzen 7 5825U)
+# Install: paru -S --needed $(grep -vE '^[[:space:]]*(#|$)' profiles/hardware-amd.txt)
+
+linux-firmware
+mesa
+vulkan-radeon
+vulkan-tools

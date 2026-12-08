@@ -1,0 +1,617 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-08T19:26:31Z",
+  "file_count": 101,
+  "total_bytes": 324185,
+  "excluded": [
+    "manifest/manifest.json"
+  ],
+  "files": [
+    {
+      "path": ".editorconfig",
+      "sha256": "2e8217cac1b6a9dd0bb233de24c7675e780ec2f42b31cc59c095c3ad74b8d6ac",
+      "size": 231,
+      "mode": "0644"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "ae9fe4f1b9248de5606767db7395573482c28366baf44386742d659dd9606cc0",
+      "size": 92,
+      "mode": "0644"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "461b9eb56ad8ee50afcf2dd784bb8ccfd1b0f870cae1de5dc5e8d17eaeda505b",
+      "size": 4832,
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0a4d97dfb058e024b37dcae175ba4ef34a57f3b6beffad34cb7b8643cf5b5a2a",
+      "size": 3426,
+      "mode": "0644"
+    },
+    {
+      "path": "ROADMAP.md",
+      "sha256": "afabe8fbbf9a2564c27d6114ca80cf5af0289d08458e6b3dd5e22c1b4d450016",
+      "size": 4207,
+      "mode": "0644"
+    },
+    {
+      "path": "STATUS.json",
+      "sha256": "71f638e363e64abce6adcee86757e832b5d77ea5377a91d0f89791ec1b2d6585",
+      "size": 2468,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/generated/caelestia-theme/sddm-theme.conf",
+      "sha256": "f23b514854946b45e9ff0e3c4a624e32181a3fc060093a33e7c97463b713d7dc",
+      "size": 2220,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/generated/fuzzel/fuzzel.ini",
+      "sha256": "8f09249d75f990b6cd4d3e5c35e13caca09a2a78a764980cc626c967eb20bcef",
+      "size": 622,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/generated/gtk-3.0/gtk.css",
+      "sha256": "6d83b4167171597cc89edc3d517d8843753036c2e265425c441af66f6ce496dc",
+      "size": 847,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/generated/gtk-3.0/thunar.css",
+      "sha256": "8ff3924d8540dada68a0a30699888543b8781e5c606e542dde66301533978193",
+      "size": 4749,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/generated/gtk-4.0/gtk.css",
+      "sha256": "6d83b4167171597cc89edc3d517d8843753036c2e265425c441af66f6ce496dc",
+      "size": 847,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/generated/hypr/scheme/current.conf",
+      "sha256": "e9c5c5643ccdcd2c956afafefee8d12ceb1404f30b2008cf025db2f740e197e1",
+      "size": 2727,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/generated/hypr/scheme/current.lua",
+      "sha256": "554bf5b54dcefd28317fb296467cd78d4f5d7e8e6bc85c19c7c2800bed98e5c8",
+      "size": 3217,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/generated/qtengine/caelestia.colors",
+      "sha256": "0cd75c3599629828488ea6b7116378eb1520cdf566ed10d0dde2843a42b17435",
+      "size": 3260,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/generated/qtengine/config.json",
+      "sha256": "b890140a8b0622aa519657b08b4c490e9f8a67b3634b094d1b11fd48c5d35c04",
+      "size": 514,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/generated/wallfliper/state.json",
+      "sha256": "34757bc5bc99b2e5536caa47886b3f46cf08991fd21ecd3ec18eefbc0ec6126c",
+      "size": 121,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/hardware/mt7902/NetworkManager/iwd.conf",
+      "sha256": "654d07fff7855a7c51cf5c55478df12491e64dda5c87fbb14f1d44faf93419eb",
+      "size": 26,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/hardware/mt7902/NetworkManager/wifi-powersave.conf",
+      "sha256": "9382eae12d1827043efdc6a11f42bd9ccedb99eabc6b0447a7daac87d953faee",
+      "size": 32,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/hardware/mt7902/local-bin/wifi-watch.sh",
+      "sha256": "9a42195c7cdf9b1568585d6039a051e4e7298a1d6038dcf362ed73be6cde09a9",
+      "size": 1703,
+      "mode": "0700"
+    },
+    {
+      "path": "configs/hardware/mt7902/modprobe.d/mt7921e.conf",
+      "sha256": "bcec1318684e19731a44b34be807cf25b91ca7eafd1a94c8b49b60ef244b443e",
+      "size": 49,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/hardware/mt7902/systemd/user/wifi-watch.service",
+      "sha256": "30ed04ce75bec47b323dc1d6bfa2e35e560cce6d10d14018478df69a964c01b5",
+      "size": 188,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/Thunar/accels.scm",
+      "sha256": "937704ffb90f6a46b267c2359ecda22bd8085b30b382cf7a1461acd825239f66",
+      "size": 8639,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/Thunar/thunar-volman.xml",
+      "sha256": "928d6b694b97fbb5a993dfe44d83351301271e0f19eb17f41b599d8f5e419b6e",
+      "size": 337,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/Thunar/uca.xml",
+      "sha256": "b6406f32ee349e8c85494faa80ad5f94487327cfc03746ca15e0c7356142f358",
+      "size": 379,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/btop/btop.conf",
+      "sha256": "8331af0a13668a692bea11f364f9a150b1df85d42f227a82f03dc11322167eaf",
+      "size": 10910,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/caelestia/hypr-user.lua",
+      "sha256": "6b028be2eb19e19c09209de85af7938c5f9a75fc3bef641a19258e979478385f",
+      "size": 110,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/caelestia/hypr-vars.lua",
+      "sha256": "1232d8379de77e154ca533689af2e42629dd7574bda5a0a390799849f07607c3",
+      "size": 10,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/caelestia/shell.json",
+      "sha256": "f72c68187b2090e0a49294d86c59007851f00387305ae9668a46e8a3b5213f14",
+      "size": 1897,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/caelestia/user-config.fish",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/caelestia/monitors/eDP-1/shell.json",
+      "sha256": "d914176fd50bd7f565700006a31aa97b79d3ad17cee20c8e5ff2061d5cb74817",
+      "size": 4,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/caelestia/templates/sddm-theme.conf",
+      "sha256": "66246b82cc4edf577df515f9ec5c6b7669a6f272483953bf9157da564287b1b6",
+      "size": 2531,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/fastfetch/config.jsonc",
+      "sha256": "b91b14165f5689a7b82f87c92971807f39880988ca681cc4f09fd361ae7d3551",
+      "size": 2051,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/fish/config.fish",
+      "sha256": "265b25ee0280150124d535d8596a9f2df3fe69405076e22f6936f53bd599bf25",
+      "size": 1303,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/fish/functions/fish_greeting.fish",
+      "sha256": "f540f5280476d0e2795952281f8e668c15bddc593b7a49ca82fa812c8ef84f0d",
+      "size": 464,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/foot/foot.ini",
+      "sha256": "f2c0262c2630f41ba4f2cfc22d4132b3e31ae1523fccba4314a23e7042c1fc7f",
+      "size": 448,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland.lua",
+      "sha256": "c7be93202375f7c6453f2b46890522370d20a780e2dce625e4b8e40d05f50c14",
+      "size": 1767,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/variables.lua",
+      "sha256": "db58efe6eeee67e2496ec433d372982d11160d1806e674d57d6f2717cee409cf",
+      "size": 6152,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/animations.lua",
+      "sha256": "971b8fedca37ce568bc32682c6f37176d0bd585222a0331ebe7301f88be85732",
+      "size": 1521,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/decoration.lua",
+      "sha256": "0bf760d748b5b8a6c76108deef0baa167450b561c955fb7731cd559438570858",
+      "size": 868,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/env.lua",
+      "sha256": "68af37b2f19f9b29e5e53ae2347e7444dbae0a95f029b6e103a79d12b09ded5e",
+      "size": 695,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/execs.lua",
+      "sha256": "c7d4d399fba322a9a0b2a038108426091cacad40360e1d37e993066156550416",
+      "size": 3958,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/general.lua",
+      "sha256": "f9b229abc10bae4bcd6c7c9732b72a23def4a469dd38d0f476f0aed3e57d68de",
+      "size": 940,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/gestures.lua",
+      "sha256": "c62c60854456d84529fcceb5ac9e687f0368993b84926133e144233a42a1783a",
+      "size": 940,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/group.lua",
+      "sha256": "c3db452173a2437ea0d17d84f719cf89775b4df225006d3838801925718ea261",
+      "size": 1277,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/input.lua",
+      "sha256": "f2d770b70d635d2965f3d366548ef6bb77e349c9b99c38dea4f1f865c052bef3",
+      "size": 601,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/keybinds.lua",
+      "sha256": "f98753e293c8ab97186a5d3fdef3e9d0543e4e4adfa2ee0f34005ee0cfce80a9",
+      "size": 9457,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/misc.lua",
+      "sha256": "67761bfd9bb20d8a0bcf300a836295361878cc22db5e2bd0acf4494e4efce688",
+      "size": 702,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/hyprland/rules.lua",
+      "sha256": "885d045a7cceb43162d8c04ac2c3fc5569e0ecaaaf81210e3c3cc63c28a4d644",
+      "size": 8040,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/scheme/default.lua",
+      "sha256": "7bb389e3594fde54ce78f1f503710478493c6b07d0723229e5a2e2c961a750e1",
+      "size": 4811,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/utils/functions.lua",
+      "sha256": "baf9ea57f53ad01bb527f2b84bfcff64c3ca505c7d6c3c3044911e8a0d280689",
+      "size": 10650,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/hypr/utils/json.lua",
+      "sha256": "0eaccda57fabc0330736de25f45cf589821a42b5e0fe02e4e3125f7dc0bf2b7e",
+      "size": 9638,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/micro/settings.json",
+      "sha256": "8dfdb9313b5df2c0672061ff52076ee1b6698e78f2a604a8e59a31446febdb17",
+      "size": 32,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/quickshell/caelestia/modules/background/Background.qml",
+      "sha256": "1bea0afaf506a07e3a2c3d6bb5f0d10cbe34171a105eaec405c9525b23c0865d",
+      "size": 4273,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/quickshell/caelestia/modules/background/DesktopClock.qml",
+      "sha256": "d38a570943315f79e4affdbc124889a959994bdbd7c18ad10faa03c4d3f630ae",
+      "size": 5436,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/quickshell/caelestia/modules/launcher/Content.qml",
+      "sha256": "44aa7488822e8bc5dd40fa2dc1a548345069bf6c610cd1bb98db1222ed699ed5",
+      "size": 4273,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/quickshell/caelestia/modules/nexus/pages/WallpaperAndStyle.qml",
+      "sha256": "7514d632e3c9d41a786f4165899ec5cc83a71faf6028364e03c272d54e3bd630",
+      "size": 11322,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/quickshell/caelestia/services/WallfliperBridge.qml",
+      "sha256": "d7a67b1fc3c795b0418c7ac8b60c0d42cc26f1bc634f6b9cda38fea46868c9f3",
+      "size": 5413,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/quickshell/caelestia/services/qmldir",
+      "sha256": "d8e42a85a05d1fcf8ff5d1bde6a40726c90045a50dcda5ebebdea3a8163245c1",
+      "size": 647,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/managed/wallfliper/config.json",
+      "sha256": "bb78b34477ed131897d78de5f80b17fc1c3981606b2bb0aba807aa45f8c511e9",
+      "size": 156,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/personal/autostart/Throne.desktop",
+      "sha256": "624d8640a9b6a4160f09013f1d4474605613d1714685e4c672c43caccf742b00",
+      "size": 172,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/personal/fish/fish_variables",
+      "sha256": "d26760807781062d680d115cfa91cdd4e7f9e570351df4eebb9ae514ec7ccb0d",
+      "size": 339,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/personal/xdg/mimeapps.list",
+      "sha256": "3575f29f608eb109d5fdb5f67a81ab7c9441de028779231e3696905d93a00de9",
+      "size": 876,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/personal/xdg/user-dirs.dirs",
+      "sha256": "f40be4b6772dc3b7ec699a0cc156bbb505ccc6965ae0b3254613e1d0e8bfb07c",
+      "size": 667,
+      "mode": "0600"
+    },
+    {
+      "path": "configs/system/integration/wallfliper-sddm-sync",
+      "sha256": "442312a30b67576ee8e923ace0de56f74b329bf14dcac5cbfd364f2b375499bd",
+      "size": 3147,
+      "mode": "0755"
+    },
+    {
+      "path": "configs/system/local-bin/wallfliper-sddm-sync.py",
+      "sha256": "442312a30b67576ee8e923ace0de56f74b329bf14dcac5cbfd364f2b375499bd",
+      "size": 3147,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/system/sddm/caelestia.conf",
+      "sha256": "15ccbe65f5bd5fc03d301fc18eaf58c65199522d01459a2ad9a762059d247080",
+      "size": 102,
+      "mode": "0644"
+    },
+    {
+      "path": "configs/system/sddm/sudoers.d/caelestia-wallfliper.fragment",
+      "sha256": "7fb625b6e842a06bb9d9fe017f19404b3cadf9ceb55f9829f5e6963517e8f9a2",
+      "size": 750,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "sha256": "b481605d378345db49b72039e4efb8037f644ee298a4f2dd5a0525896be3744a",
+      "size": 5177,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/architecture/INTEGRATION.md",
+      "sha256": "d82f7a30b63ddc0015e6bb1fa4ecd4c8f12f8d86e07ed836291957b42444fa91",
+      "size": 7691,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/audit/DEPENDENCY_GRAPH.md",
+      "sha256": "24c809ff314a4b84672502f382c87edc9a10136f845d72dfbda858c51dfc7ed2",
+      "size": 6043,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/audit/FILE_OWNERSHIP.md",
+      "sha256": "1bed6b863c7ec1a2aef77990ac79bee017fded6b9693aa38b6146cf42aff90a1",
+      "size": 7257,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/audit/LOCAL_CHANGES.md",
+      "sha256": "b979607d29ce846aa793c134dc76a3ba099190393302dd71d65be56dacae2b4f",
+      "size": 9653,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/audit/RISKS.md",
+      "sha256": "10fc87eb3e6e4ec23af6d8651e80203c3ae9c470a16d0d7a2b0542e9f7a7ee04",
+      "size": 5191,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/audit/SECRETS_AND_EXCLUSIONS.md",
+      "sha256": "26794814d328e929a7c086808a13e37725e26d860c87101e167e449aa8f7b776",
+      "size": 2952,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/audit/SYSTEM_AUDIT.md",
+      "sha256": "c20946eeea665a25b0842bc2d015373aaa13ecab3dd3e088c4bcf7beead543af",
+      "size": 5579,
+      "mode": "0644"
+    },
+    {
+      "path": "docs/themes/SDDM_THEME.md",
+      "sha256": "23460ec9d3a994208e8f5be0504d3d61eb1bc2ab42ba566fc17c4991d28a1f03",
+      "size": 4128,
+      "mode": "0644"
+    },
+    {
+      "path": "installer/README.md",
+      "sha256": "32c7c851bcccd7e6e9cb48723a93d8caacaa97a157a38b60e407af77bb0fb61c",
+      "size": 2376,
+      "mode": "0644"
+    },
+    {
+      "path": "manifest/exclusions.txt",
+      "sha256": "c2f7c91105b74c140bbdf8be7224b81099fd12e25e8563006ee1e96e243dd8da",
+      "size": 242,
+      "mode": "0644"
+    },
+    {
+      "path": "packages/PROVENANCE.md",
+      "sha256": "14242407a9030c9fac81d9cf6f058b97e970e42f67eb6c1082e868bafea94bee",
+      "size": 3224,
+      "mode": "0644"
+    },
+    {
+      "path": "packages/all-foreign.txt",
+      "sha256": "c78e766f7400fb7cd0a005024fb67bd8de1cf1c9bffbe5fcb0ab0f046f8c6945",
+      "size": 531,
+      "mode": "0644"
+    },
+    {
+      "path": "packages/explicit-foreign.txt",
+      "sha256": "39a444531a7d72b75f3241ee99270197cac14223ae8b60cd65ec54a096510565",
+      "size": 378,
+      "mode": "0644"
+    },
+    {
+      "path": "packages/explicit-native.txt",
+      "sha256": "02052b032ec5e0f9fb4c0ec2f6bd1b7ff341acf3cc9746e92db8dc17de42f814",
+      "size": 1897,
+      "mode": "0644"
+    },
+    {
+      "path": "packages/key-versions.txt",
+      "sha256": "9320e2ea57564050715df4eabcf4cf755137a609f04114ad6846465ef1bea686",
+      "size": 707,
+      "mode": "0644"
+    },
+    {
+      "path": "packages/system-package-snapshot.txt",
+      "sha256": "4e082be2fd2f4fc88e0a3c1e66e01945c8f30789d7368c4187e716977a341a4b",
+      "size": 22867,
+      "mode": "0644"
+    },
+    {
+      "path": "patches/caelestia-shell/0001-niq-local-overrides.patch",
+      "sha256": "8fc252a6b1f9f95ce0f747ec8f3f406072a77ee7d6277cc0f254073f113d234d",
+      "size": 33066,
+      "mode": "0644"
+    },
+    {
+      "path": "patches/wallfliper/0001-caelestia-sync.patch",
+      "sha256": "aebd9a98b7a1914c33e5b4bcef3a02d39a530fc8b93cbc9971d9df37d7fea25b",
+      "size": 9527,
+      "mode": "0644"
+    },
+    {
+      "path": "profiles/README.md",
+      "sha256": "d29383d35b8c84bd065247515deaa453077ff6d9f4905d65cff100262737ea82",
+      "size": 1081,
+      "mode": "0644"
+    },
+    {
+      "path": "profiles/apps.txt",
+      "sha256": "cbb685aea06635ceba0a0d2ea3975ee9cddb41f5c69b823a2fff9a090443552b",
+      "size": 335,
+      "mode": "0644"
+    },
+    {
+      "path": "profiles/desktop.txt",
+      "sha256": "431249b2a1ac9bf60638eedfc2f54e4840ea3181083b98a4e7891574fc57b7b0",
+      "size": 1816,
+      "mode": "0644"
+    },
+    {
+      "path": "profiles/development.txt",
+      "sha256": "553b3f5162aa4fc965296c0c291ad2d51cf5d123f74dfde0e23aa9f6a4aa24f9",
+      "size": 567,
+      "mode": "0644"
+    },
+    {
+      "path": "profiles/hardware-amd.txt",
+      "sha256": "2d2525b05d4776caac7aa2a0c2ac3d2abf64b07118a8b4c6789a29a6f04164f4",
+      "size": 215,
+      "mode": "0644"
+    },
+    {
+      "path": "profiles/hardware-intel.txt",
+      "sha256": "73859a03936257ef9f0ac660a92149bc31a80b8595ec653ffd788ba3ff7f657e",
+      "size": 287,
+      "mode": "0644"
+    },
+    {
+      "path": "profiles/hardware-mt7902.txt",
+      "sha256": "4c217f49b5a0dfef36df027f753a59d72d0c3da9e83122126be6882c4c12e308",
+      "size": 633,
+      "mode": "0644"
+    },
+    {
+      "path": "profiles/hardware-nvidia.txt",
+      "sha256": "fa2a7f274b7a611ee985c456b6e57bc6a8b08bc012821f58e028dc07cf4fca0e",
+      "size": 408,
+      "mode": "0644"
+    },
+    {
+      "path": "scripts/capture-configs.sh",
+      "sha256": "efa762eee6432ecb3b26736b09c19ad538d51c77b10b7369770002346085c501",
+      "size": 7376,
+      "mode": "0755"
+    },
+    {
+      "path": "scripts/gen-manifest.py",
+      "sha256": "8419c00e961fb3c67ffecb35d742d5a44c95b1f2178f11d3da46aed3e11d4c59",
+      "size": 2109,
+      "mode": "0755"
+    },
+    {
+      "path": "scripts/gen-patches.sh",
+      "sha256": "44ef80976415f10086a51e686768d03cc21dd3a654e27c1c4c32ac81292996fc",
+      "size": 1821,
+      "mode": "0755"
+    },
+    {
+      "path": "scripts/localize.sh",
+      "sha256": "823afca65264e8f23ab532fef31765f579c49090f9161ed436d96b6f0f6ccd7a",
+      "size": 1620,
+      "mode": "0755"
+    },
+    {
+      "path": "scripts/secret-scan.sh",
+      "sha256": "1e1e85049215e72fef1a8ba0b297c73557372fe81aed5d18263b4912e53e8692",
+      "size": 1976,
+      "mode": "0755"
+    },
+    {
+      "path": "scripts/verify-manifest.py",
+      "sha256": "29c3c7f7311807a674afaa4cccd9848f986332b11048ea59778c25e297784341",
+      "size": 2354,
+      "mode": "0755"
+    },
+    {
+      "path": "upstream/lock.json",
+      "sha256": "816a4f3887d091937061b9f28a6dcf148b614e0d46f666c19d237fb9ab536ac3",
+      "size": 4871,
+      "mode": "0644"
+    }
+  ]
+}

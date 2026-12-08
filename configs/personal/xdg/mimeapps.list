@@ -1,0 +1,18 @@
+[Default Applications]
+x-scheme-handler/unityhub=unityhub.desktop
+inode/directory=org.kde.dolphin.desktop
+x-scheme-handler/codex=chatgpt.desktop
+text/html=firefox.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+x-scheme-handler/about=firefox.desktop
+x-scheme-handler/unknown=firefox.desktop
+application/vnd.oasis.opendocument.spreadsheet=libreoffice-calc.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop
+application/x-zerosize=vim.desktop
+
+[Added Associations]
+application/vnd.openxmlformats-officedocument.presentationml.presentation=org.onlyoffice.desktopeditors.desktop;libreoffice-impress.desktop;
+application/vnd.oasis.opendocument.spreadsheet=libreoffice-calc.desktop;
+application/x-zerosize=micro.desktop;foot.desktop;vim.desktop;
+application/vnd.ms-excel=libreoffice-calc.desktop;
