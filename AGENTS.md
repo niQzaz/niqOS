@@ -101,3 +101,23 @@ tmp=$(mktemp -d); git -C ~/wallfliper archive 83a5a72 | tar -x -C "$tmp"
 
 See `docs/audit/RISKS.md` (sudoers source, Anurati font, SDDM colour sync,
 restore-delay fix, shell base verification). Ask rather than guess.
+
+## Token-efficient development
+
+- Start with STATUS.json and the relevant ROADMAP.md item. Read the required
+  project context above; inspect other files only as needed. Do not repeat
+  a full audit or create another roadmap without a reason.
+- Complete one concrete task at a time. Prioritize working functionality;
+  reuse components, avoid unrelated refactoring, and do not expand scope.
+- Do not change protected data, schemas, or public contracts without approval.
+- Search code instead of reading every file. Use scripts for bulk processing
+  and repeatable checks; process only new or changed records when safe.
+- Do not print entire changed files in chat or repeat known information.
+  Update existing documentation and status selectively; avoid duplicate logs.
+- Run relevant tests and mandatory regression checks. Never claim an unrun
+  test passed. Report PASS, FAIL, NOT_RUN or BLOCKED accurately, including
+  the exact blocker and smallest next step. Do not weaken acceptance criteria.
+- Follow existing branch, commit, PR and approval rules. The hard rules above,
+  manifest integrity, secret scanning and VM-only installer tests take priority.
+- Final summary: at most 150 words unless mandatory reporting requires more.
+  Include implementation, checks, remaining work and commit SHA if created.
