@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T19:26:31Z",
+  "generated_at": "2026-12-15T15:33:00Z",
   "file_count": 101,
-  "total_bytes": 324185,
+  "total_bytes": 325498,
   "excluded": [
     "manifest/manifest.json"
   ],
@@ -21,8 +21,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "461b9eb56ad8ee50afcf2dd784bb8ccfd1b0f870cae1de5dc5e8d17eaeda505b",
-      "size": 4832,
+      "sha256": "e12630873ded817a3b3e1079bdc494f0595cc5877a7e194e0957326437ae1b9f",
+      "size": 6145,
       "mode": "0644"
     },
     {
